@@ -172,6 +172,11 @@ water_levels/
 - Frigole
 - Acquatina
 - Idume
+## 🌊 Example Results — 100-Year Return Level (RL100)
+
+Flood depth panel showing extreme sea level scenarios for the 100-year return period across projections (SSP245 / SSP585, 2020–2080):
+
+![RL100 Flood Depth Panel](images/panel.png)
 
 ## 📝 References & Sources
 
