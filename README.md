@@ -1,194 +1,134 @@
-# Shoreline Evolution & Flood Depth Modeling
+# Coastal Flooding under Sea-Level Rise: Lecce, Italy (2020–2080)
 
-Automated workflow for simulating coastal flood extent and depth under climate change scenarios using GRASS GIS and high-resolution DTM analysis.
+Where and how deep will the Lecce coastline (Apulia, Italy) flood as sea level rises? This project maps **flood extent and flood depth on a 1 m terrain model** for two climate scenarios and four time horizons, for both:
 
-## 📋 Overview
+- **Mean sea level (MSL)**: the permanent rise of the everyday water level, and
+- **Extreme sea level (ESL)**: storm-surge and wave events, here the **100-year return level** (also 10- and 50-year),
 
-This repository contains three integrated scripts under scripts folder for modeling flood dynamics under extreme sea level (ESL) conditions:
+each **with and without vertical land movement (VLM)**, i.e. whether the coast is slowly sinking.
 
-1. **`main.sh`** – GRASS GIS-based hydrodynamic modeling using least-cost path analysis (r.cost)
-2. **`plot.py`** – Publication-quality static map generation with depth classification and  visualisation to zoom for ares in lecce coastal zone(idume  and frigole) 
+**Modelling in GRASS GIS** (bash workflow) · **maps and statistics in Python** (rasterio, geopandas, matplotlib).
+Work carried out at **CMCC** (Euro-Mediterranean Center on Climate Change).
 
-The workflow processes multiple climate scenarios (SSP245, SSP585), return periods for ESL (10yr, 50yr, 100yr), and future projections (2020–2080) to assess coastal flood risk.
+![ESL 100-year flood depth, SSP5-8.5, with VLM, 2020 to 2080](docs/esl_vlm_rl100_ssp585_2020-2080.jpg)
+*100-year extreme sea level, high-emission scenario (SSP5-8.5), with vertical land movement: 2020 · 2040 / 2060 · 2080. Darker blue = deeper water. Hot spots: the Idume area and the Acquatina lagoon.*
 
-## 🎯 Key Features
+## Key results
 
-- **Multi-scenario modeling**: SSP245 & SSP585 IPCC climate scenarios
-- **Temporal coverage**: 2020, 2040, 2060, 2080 projections
-- **Return periods for ESL**: 10-year, 50-year, 100-year extreme sea levels
-- **Spatial analysis**: 
-  - DTM-based flood propagation
-  - Slope and roughness-weighted friction factors
-  - Cost-distance damping for realistic depth attenuation
-- **Dual depth calculation**: 
-  - Raw depth (ESL – DTM elevation)
-  - Advanced depth (cost-normalized damping factor applied)
-- **Batch processing**: Automated raster generation & export
-- **Visualization**: Georeferenced flood depth maps with location overlays
+Flooded area on land (cost-damped depth, 1 m grid), computed from the final GeoTIFFs:
 
+**Extreme sea level, 100-year return level**
 
-## 🔧 Requirements
+| Scenario | VLM | 2020 | 2040 | 2060 | 2080 | Change 2020→2080 |
+|---|---|---|---|---|---|---|
+| SSP2-4.5 | with | 3.70 km² | 3.89 km² | 4.21 km² | **4.53 km²** | +22% |
+| SSP2-4.5 | without | 3.70 km² | 3.71 km² | 3.98 km² | 4.21 km² | +14% |
+| SSP5-8.5 | with | 3.63 km² | 3.90 km² | 4.17 km² | **4.39 km²** | +21% |
+| SSP5-8.5 | without | 3.65 km² | 3.73 km² | 3.94 km² | 4.09 km² | +12% |
 
-### GRASS GIS Workflow
-- **GRASS GIS 8.0+** (with Python bindings)
-- Input rasters:
-  - `dtm` – Digital Terrain Model (elevation)
-  - `roughness_papaio` – Manning's roughness coefficient
-  - `shoreline_rast` – Coastal starting points for flood propagation
-  - `landmask` – Land/sea boundary vector/raster
-- Input vectors:
-  - ESL projection GeoPackages (`.gpkg`) from water level models
-  
-### Python Visualization
-- `python 3.7+`
-- Dependencies: `numpy`, `matplotlib`, `rasterio`, `geopandas`, `pyproj`
-- Input data:
-  - OSM background raster (for context)
-  - Roads shapefile (optional, for context)
-  - Flood depth TIFFs (output from GRASS workflow)
+Mean flood depth ≈ 0.36–0.41 m, maximum ≈ 1.6–1.8 m; flood volume grows from ≈ 1.3 to ≈ 1.8 million m³.
 
+**Mean sea level (permanent flooding)**
 
-## 🚀 Usage
+| Scenario | VLM | 2020 | 2040 | 2060 | 2080 |
+|---|---|---|---|---|---|
+| SSP2-4.5 | with | 0.13 km² | 0.17 km² | 0.17 km² | **0.27 km²** |
+| SSP2-4.5 | without | 0.02 km² | 0.03 km² | 0.02 km² | 0.03 km² |
+| SSP5-8.5 | with | 0.15 km² | 0.15 km² | 0.21 km² | **0.27 km²** |
+| SSP5-8.5 | without | 0.02 km² | 0.02 km² | 0.03 km² | 0.03 km² |
 
-### Step 1: Prepare GRASS GIS Environment
+**Takeaways**
+- **Storms are the main threat.** A 100-year event floods **~3.7 km² already today**, and **4.4–4.5 km² by 2080**, more than 15× the area lost permanently to mean sea-level rise.
+- **Land subsidence matters as much as the ocean.** Including vertical land movement multiplies the permanently flooded area by **5–10×** (0.03 → 0.27 km² in 2080) and roughly **doubles the growth** of storm flooding (+12–14% → +21–22%).
+- **Hot spots:** the Idume area and the **Acquatina lagoon**, where low-lying land connects directly to the sea.
+- The two scenarios stay close until 2080: emission pathways diverge mostly after mid-century, and these projections stop at 2080.
+
+## Maps
+
+All panels show 2020 · 2040 (top) and 2060 · 2080 (bottom), flood depth on top of OpenStreetMap.
+
+<details open><summary><b>Extreme sea level (100-year), SSP2-4.5, with VLM</b></summary>
+
+![](docs/esl_vlm_rl100_ssp245_2020-2080.jpg)
+</details>
+
+<details><summary><b>Extreme sea level (100-year), without VLM (SSP2-4.5 and SSP5-8.5)</b></summary>
+
+![](docs/esl_novlm_rl100_ssp245_2020-2080.jpg)
+![](docs/esl_novlm_rl100_ssp585_2020-2080.jpg)
+</details>
+
+<details><summary><b>Mean sea level, with VLM (SSP2-4.5 and SSP5-8.5)</b></summary>
+
+Flooding is limited to a thin strip along the shoreline and the lagoon edges, so it is hard to see at this scale; see the table above.
+
+![](docs/msl_vlm_ssp245_2020-2080.jpg)
+![](docs/msl_vlm_ssp585_2020-2080.jpg)
+</details>
+
+<details><summary><b>Mean sea level, without VLM (SSP2-4.5 and SSP5-8.5)</b></summary>
+
+![](docs/msl_novlm_ssp245_2020-2080.jpg)
+![](docs/msl_novlm_ssp585_2020-2080.jpg)
+</details>
+
+## Method
+
+A plain "bathtub" model floods every cell lower than the sea, even inland depressions that the water cannot reach. This workflow adds **hydraulic connectivity** and **friction**:
+
+1. **Water level surface:** projected sea-level points (`.gpkg`) are rasterised (`v.to.rast`) and spread inland with the nearest coastal value (`r.grow.distance`).
+2. **Candidate cells:** land where terrain elevation < water level, inside the land mask (`r.mapcalc`, `r.mask`).
+3. **Friction:** slope (normalised by its 95th percentile, `r.slope.aspect`) × land-cover roughness (Manning-type coefficients from Copernicus Coastal Zones 2018).
+4. **Connectivity:** least-cost distance from the shoreline through the friction surface (`r.cost`). Only cells reachable from the sea can flood.
+5. **Depth:**
+   - raw depth = water level − terrain elevation
+   - **cost-damped depth** = raw depth × (1 − cost / P95(cost)): water loses height as it travels across rough or steep terrain. This is the depth shown in the maps and tables.
+6. **Export:** GeoTIFFs per scenario, return level and year (`r.out.gdal`), then maps and zooms (Idume, Frigole) with Python.
+
+| Setting | Values |
+|---|---|
+| Scenarios | SSP2-4.5 (intermediate), SSP5-8.5 (high emissions) |
+| Years | 2020, 2040, 2060, 2080 |
+| Water levels | MSL; ESL return levels 10, 50 and 100 years |
+| Vertical correction | +36.7 cm datum correction (`corr36_7cm`); with / without VLM |
+| Terrain | 1 m DTM, RDN2008 / UTM 33N (EPSG:7792) |
+| Area | Lecce coast: Torre Rinalda, Idume, Torre Chianca, Acquatina, Frigole |
+
+## Repository
+
+```
+├── ESL/
+│   ├── main.sh   # GRASS GIS workflow: extreme sea level (10/50/100-year), all scenarios and years
+│   └── plot.py   # Python maps: full coast + zooms (Idume, Frigole)
+├── MSL/
+│   ├── main.sh   # GRASS GIS workflow: mean sea level
+│   └── plot.py   # Python maps
+└── docs/         # result panels used in this README
+```
+
+## How to run
+
+**1. Flood modelling (GRASS GIS 8+).** Import the inputs into a mapset (`dtm`, `roughness_papaio`, `shoreline_rast`, `landmask`), set `TAG`, `BASE_DIR` (water-level points) and `EXPORT_DIR` at the top of the script, then in the GRASS terminal:
+
 ```bash
-# In GRASS GIS terminal, switch to your working mapset:
-g.mapset mapset=your_mapset_name
-
-# Ensure all input rasters/vectors are imported in this mapset
-g.list type=raster
-g.list type=vector
+g.mapset mapset=<your_mapset>
+bash ESL/main.sh      # or MSL/main.sh
 ```
 
-### Step 2: Configure & Run Flood Modeling
+**2. Maps (Python 3.9+).**
 
-update these paths:
 ```bash
-DTM="dtm"                                # Your DTM raster name
-ROUGHNESS="roughness_papaio"             # Your roughness raster
-SHORELINE_RAST="shoreline_rast"          # Your shoreline starting raster
-LAND_MASK="landmask"                     # Your land mask vector/raster
-EXPORT_DIR="/path/to/your/output"       # Output directory
-BASE_DIR="/path/to/esl_projections"     # ESL water level data directory
+pip install numpy matplotlib rasterio geopandas pyproj
+python ESL/plot.py    # set TAG, FLOOD_DIR, OSM_BACKGROUND and LECCE_ROADS at the top
 ```
 
-Run the script in GRASS GIS terminal:
-```bash
-bash main.sh
-```
+Outputs per run: `*_flood_depth.tif` (raw depth), `*_advanced_depth_cost.tif` (cost-damped, P95-normalised) and `*_advanced_depth_max.tif` (cost-damped, max-normalised), plus PNG maps.
 
-**Processing time**: ~2–5 minutes per scenario (varies with resolution & region size)
+## Data sources
 
-### Step 3: Generate Visualizations
+- **Sea-level projections:** AdriaClimPlus: mean total sea level from the NEMO ocean model, extreme total sea level combining NEMO and the WW3 wave model.
+- **Roughness:** Copernicus Land Monitoring Service, Coastal Zones 2018.
+- **Terrain:** 1 m DTM, Municipality of Lecce.
+- **Background:** © OpenStreetMap contributors.
 
-Edit `flood_visualization.py` and update paths:
-```python
-OSM_BACKGROUND = "/path/to/osm_background.tif"
-LECCE_ROADS = "/path/to/roads.shp"
-FLOOD_DIR = "/path/to/grass_outputs"      # Same as EXPORT_DIR above
-OUTPUT_DIR = "/path/to/map_outputs"
-```
-
-Run visualization script:
-```bash
-python plot.py
-```
-
-**Output**: High-resolution PNG maps saved to `OUTPUT_DIR/with_damping/projection_{scenario}/rl{period}/`
-
-## 🌊 Data Inputs & Processing Steps
-
-### ESL Water Level Data
-- **Format**: GeoPackage (`.gpkg`) with point geometries and `value` column (elevation in m)
-- **Directory structure**:
-water_levels/
-
-├── projectionssp245/
-
-│   ├── rl10/rl_10yr_2020.gpkg
-
-│   ├── rl50/rl_50yr_2020.gpkg
-
-│   └── rl100/rl_100yr_2020.gpkg
-
-└── projectionssp585/
-
-└── ...
-
-### Processing Workflow
-
-1. **Vector → Raster**: Points converted to raster using `v.to.rast`
-2. **Spatial Interpolation**: `r.grow.distance` propagates nearest coastal point value to all cells
-3. **Flood Detection**: `r.mapcalc` identifies cells where DTM < ESL
-4. **Slope & Roughness**: Terrain derivatives (slope, aspect, curvature) computed via `r.slope.aspect`
-5. **Friction Layer**: Cost surface = slope_factor × roughness_factor
-6. **Flood Propagation**: `r.cost` computes least-cost distance from shoreline
-7. **Depth Calculation**:
-   - **Raw depth** = ESL raster – DTM
-   - **Advanced depth** = raw_depth × (1 – normalized_cost)
-   - Damping factor reduces depth for cells far from shoreline (realistic attenuation)
-8. **Export**: GeoTIFF files with georeference preserved
-
-### Output Rasters
-
-| File | Description |
-|------|-------------|
-| `ending with _flood_depth.tif` | Raw depth (m) |
-| `ending with _advanced_depth_cost.tif` | Cost-damped depth (m) |
-| `ending with _advanced_depth_max.tif` | Max-normalized depth (m) |
-
-
-## 🎨 Visualization Specifications
-
-- **Depth bins**: 0–1 m (0.1 m intervals) + 1–2 m
-- **Color scheme**: Sequential blue gradient (#f7fbff → #041e5e)
-- **Overlays**: 
-  - OSM background (40% opacity)
-  - Roads layer (60% opacity, gray)
-  - Reference location points (Lecce coastal sites)
-- **Map projection**: EPSG:7792 (reproject to WGS84 for axis labels)
-- **Resolution**: 300 DPI, publication-ready
-
-## 📊 Scenarios & Variables
-
-| Scenario | RCP / SSP | Description |
-|----------|-----------|-------------|
-| SSP245 | RCP 4.5 | Intermediate mitigation |
-| SSP585 | RCP 8.5 | High emissions (no mitigation) |
-
-| Return Period | Variable | Description |
-|---|---|---|
-| 10-year | `rl_10yr` | Expected exceedance 1×/decade |
-| 50-year | `rl_50yr` | Expected exceedance 1×/50 years |
-| 100-year | `rl_100yr` | Expected exceedance 1×/century |
-
-## 🗺️ Geographic Focus
-
-**Study Area**: Lecce coastline, Apulia, Italy (EPSG:7792 – WGS84/UTM Zone 33N)
-
-**Reference Locations**:
-- Torre Chianca
-- Torre Rinalda
-- Frigole
-- Acquatina
-- Idume
-## 🌊 Example Results — 100-Year Return Level (RL100)
-
-Flood depth panel showing extreme sea level scenarios for the 100-year return period across projections (SSP245 / SSP585, 2020–2080):
-
-![RL100 Flood Depth Panel](panel.png)
-
-## 📝 References & Sources
-
-- GRASS GIS Documentation: https://grass.osgeo.org/learn/
-- ESL projections based on: the AdriaClimPlus dataset, which provides post-processed anomalies of MTSL from NEMO ocean model simulations and ETSL by combining NEMO ocean model and WW3 wave model results.
-- Roughness data: Copernicus Land Monitoring Service (CLMS). Copernicus coastal zones 2018 dataset.
-- DTM source: Municipality of lecce 
-
-
-
-## 🤝 Contributing
-
-Contributions welcome! Please submit issues or pull requests.
-
----
+The input data are not redistributed in this repository.
