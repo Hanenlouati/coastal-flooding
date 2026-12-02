@@ -58,5 +58,28 @@ python v2_attenuation/ESL_plot.py
 python v2_attenuation/MSL_plot.py
 ```
 
-Tested on a synthetic coast in GRASS 8.4: the flat (k = 0) result matches a connected bathtub, and the attenuated
-area decreases with k as expected. The results for Lecce have not been produced with v2 yet.
+## Sensitivity test (k and α)
+
+k and α are not calibrated, so `sensitivity.sh` reruns the attenuation for a grid of values and records the
+flooded area, the mean depth and the share deeper than 0.5 m:
+
+- k = 0, 0.001, 0.003, 0.01, 0.03, 0.1 (k = 0: no attenuation) × α = 0, 1, 2, 5, 10
+- default scenarios: 100-year extreme sea level, SSP5-8.5, 2020 and 2080 (edit `RUNS` for others)
+- DTM uncertainty: default k and α with the water level shifted by ± 0.3 m (the LiDAR vertical accuracy)
+- per-sector results if a `sectors` raster exists in the mapset
+
+r.cost does not depend on k, so it runs once per scenario and α (10 r.cost runs for 62 results).
+Run it after `ESL_main.sh`, which creates the sea-level rasters:
+
+```bash
+bash v2_attenuation/sensitivity.sh sensitivity_v2
+python v2_attenuation/plot_sensitivity.py sensitivity_v2/sensitivity_results.csv
+```
+
+Outputs: `sensitivity_results.csv`, `sensitivity_k.png` (area and depth vs k, with the range of published
+rates and the DTM-error band) and `sensitivity_alpha.png`, plus summary lines such as
+"flooded area over the published range of k: X–Y km²".
+
+Tested on a synthetic coast in GRASS 8.4: the flat (k = 0) result matches a connected bathtub, the attenuated
+area decreases with k as expected, and the sensitivity script reproduces the main script at the default k.
+The results for Lecce have not been produced with v2 yet.
