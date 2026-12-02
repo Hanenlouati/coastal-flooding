@@ -63,12 +63,12 @@ python v2_attenuation/MSL_plot.py
 k and α are not calibrated, so `sensitivity.sh` reruns the attenuation for a grid of values and records the
 flooded area, the mean depth and the share deeper than 0.5 m:
 
-- k = 0, 0.001, 0.003, 0.01, 0.03, 0.1 (k = 0: no attenuation) × α = 0, 1, 2, 5, 10
+- k = 0, 0.001, 0.002, 0.003, 0.005, 0.01, 0.03, 0.1 (k = 0: no attenuation) × α = 0, 1, 2, 5, 10
 - default scenarios: 100-year extreme sea level, SSP5-8.5, 2020 and 2080 (edit `RUNS` for others)
 - DTM uncertainty: default k and α with the water level shifted by ± 0.3 m (the LiDAR vertical accuracy)
 - per-sector results if a `sectors` raster exists in the mapset
 
-r.cost does not depend on k, so it runs once per scenario and α (10 r.cost runs for 62 results).
+r.cost does not depend on k, so it runs once per scenario and α (10 r.cost runs for 82 results).
 Run it after `ESL_main.sh`, which creates the sea-level rasters:
 
 ```bash
@@ -82,4 +82,38 @@ rates and the DTM-error band) and `sensitivity_alpha.png`, plus summary lines su
 
 Tested on a synthetic coast in GRASS 8.4: the flat (k = 0) result matches a connected bathtub, the attenuated
 area decreases with k as expected, and the sensitivity script reproduces the main script at the default k.
-The results for Lecce have not been produced with v2 yet.
+
+## Results for Lecce (extreme sea level)
+
+All 24 ESL scenarios, k = 0.01, α = 1, datum correction +0.367 m (same sea-level inputs as v1).
+The v2 flat result matches the v1 connected bathtub within 0.01 km² in every scenario, so the
+differences below come only from the attenuation step.
+
+Flooded area (km²) and mean depth (m), 100-year return level:
+
+| Scenario | Year | No attenuation | v1 (relative, P95) | v2 (k = 0.01) |
+|---|---|---|---|---|
+| SSP2-4.5 | 2020 | 3.89 · 0.48 m | 3.70 · 0.37 m | 3.10 · 0.42 m |
+| SSP2-4.5 | 2080 | 4.43 · 0.52 m | 4.21 · 0.40 m | 3.68 · 0.46 m |
+| SSP5-8.5 | 2020 | 3.84 · 0.47 m | 3.65 · 0.35 m | 3.03 · 0.41 m |
+| SSP5-8.5 | 2080 | 4.31 · 0.51 m | 4.09 · 0.38 m | 3.50 · 0.45 m |
+
+v1 removes about 5% of the area but mostly makes the water shallower; v2 removes about 16–21% of the
+area (the cells far from the shore along rough paths) and keeps the depth closer to the bathtub.
+
+### Sensitivity (SSP5-8.5, 100-year, α = 1)
+
+| k | 0 | 0.001 | 0.002 | 0.003 | 0.005 | 0.01 | 0.03 | 0.1 |
+|---|---|---|---|---|---|---|---|---|
+| 2020 area (km²) | 3.84 | 3.76 | 3.68 | 3.60 | 3.42 | 3.03 | 1.93 | 0.81 |
+| 2080 area (km²) | 4.31 | 4.24 | 4.17 | 4.10 | 3.93 | 3.50 | 2.37 | 1.01 |
+
+![Sensitivity to k](figures/sensitivity_k.png)
+
+- Over the published range (k = 0.001–0.01) attenuation removes 2–21% of the flooded area.
+  k = 0.005 is the largest value that keeps every land-use class within the maximum rates of
+  Vafeidis et al. (2019, Table 2); k = 0.01 exceeds them for olive groves and forest.
+- α matters little: from 0 to 10 the area changes by about 0.2 km² (k = 0.01).
+- The water level matters most: shifting it by ± 0.3 m (the DTM vertical accuracy) moves the
+  2080 area from 1.74 to 5.18 km², far more than any plausible change of k. The vertical datum
+  correction is therefore the most important input to report.

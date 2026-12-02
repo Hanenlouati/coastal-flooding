@@ -97,7 +97,7 @@ A plain "bathtub" model floods every cell lower than the sea, even inland depres
 ## Versions
 
 - **v1** (`ESL/`, `MSL/`): the workflow and results above. Depth reduced by the normalised cost, depth × (1 − cost / P95(cost)).
-- **v2** ([`v2_attenuation/`](v2_attenuation/)): absolute attenuation, water level = sea level − k × Manning-weighted friction distance, so the attenuation no longer depends on the size of the flooded area. Formulation developed within the CMCC coastal-flood team (manuscript in preparation). Results for Lecce not produced yet.
+- **v2** ([`v2_attenuation/`](v2_attenuation/)): absolute attenuation, water level = sea level − k × Manning-weighted friction distance, so the attenuation no longer depends on the size of the flooded area. Formulation developed within the CMCC coastal-flood team (manuscript in preparation). Lecce results and sensitivity test in the [v2 README](v2_attenuation/README.md#results-for-lecce-extreme-sea-level).
 
 ## Repository
 

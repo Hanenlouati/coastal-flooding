@@ -6,7 +6,8 @@
 #  reruns the v2 attenuation for a grid of values and records, for each run:
 #  flooded area, mean depth and the share of the flooded area deeper than 0.5 m.
 #
-#    k     = 0, 0.001, 0.003, 0.01, 0.03, 0.1   (k = 0: connected bathtub; 0.01: v2 default)
+#    k     = 0, 0.001, 0.002, 0.003, 0.005, 0.01, 0.03, 0.1   (k = 0: connected bathtub; 0.01: v2 default;
+#            0.005: largest k keeping olive groves and forest within the Vafeidis et al. maxima)
 #            0.001-0.01 = 0.03-0.3 m/km over fields (n ~ 0.03), the range of most published
 #            attenuation rates (Vafeidis et al. 2019; Kasmalkar et al. 2024: 0.2 m/km)
 #    alpha = 0, 1, 2, 5, 10                     (alpha = 0: roughness only)
@@ -38,7 +39,7 @@ SHORELINE_RAST=${SHORELINE_RAST:-shoreline_rast}
 LAND_MASK=${LAND_MASK:-landmask}            # vector
 TAG=${TAG:-v2_tsl_corr36_7cm}
 
-K_LIST=(0 0.001 0.003 0.01 0.03 0.1)
+K_LIST=(0 0.001 0.002 0.003 0.005 0.01 0.03 0.1)
 ALPHA_LIST=(0 1 2 5 10)
 K_DEFAULT=0.01
 ALPHA_DEFAULT=1.0
