@@ -94,6 +94,11 @@ A plain "bathtub" model floods every cell lower than the sea, even inland depres
 | Terrain | 1 m DTM, RDN2008 / UTM 33N (EPSG:7792) |
 | Area | Lecce coast: Torre Rinalda, Idume, Torre Chianca, Acquatina, Frigole |
 
+## Versions
+
+- **v1** (`ESL/`, `MSL/`): the workflow and results above. Depth reduced by the normalised cost, depth × (1 − cost / P95(cost)).
+- **v2** ([`v2_attenuation/`](v2_attenuation/)): absolute attenuation, water level = sea level − k × Manning-weighted friction distance, so the attenuation no longer depends on the size of the flooded area. Formulation developed within the CMCC coastal-flood team (manuscript in preparation). Results for Lecce not produced yet.
+
 ## Repository
 
 ```
@@ -103,6 +108,7 @@ A plain "bathtub" model floods every cell lower than the sea, even inland depres
 ├── MSL/
 │   ├── main.sh   # GRASS GIS workflow: mean sea level
 │   └── plot.py   # Python maps
+├── v2_attenuation/  # v2: absolute water-level attenuation (see its README)
 └── docs/         # result panels used in this README
 ```
 
