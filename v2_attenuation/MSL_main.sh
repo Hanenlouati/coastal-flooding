@@ -6,6 +6,10 @@
 # =========================================================
 
 set -euo pipefail
+if [[ -z "${GISBASE:-}" ]]; then
+    echo "This script must run inside GRASS GIS (GRASS terminal, or: grass <mapset_path> --exec bash $0)." >&2
+    exit 1
+fi
 
 # --- v2 attenuation parameters ---
 K=0.01            # attenuation coefficient: water level drops K*n m per m (0.13 m/km urban, 0.3 fields, 1.0 forest)
@@ -35,7 +39,7 @@ TAG="v2_tsl_corr36_7cm"  # short label identifying this VLM/TSL correction + DTM
 # --- Filesystem output path ---
 # Root folder (on external drive) where all GeoTIFF exports for this MSL run are written.
 # Update this if running on a different machine or drive.
-EXPORT_DIR="/Volumes/WD/MSL_${TAG}"
+EXPORT_DIR="${EXPORT_DIR:-/Volumes/WD/MSL_${TAG}}"   # override: EXPORT_DIR=/some/folder bash ...
 
 mkdir -p "${EXPORT_DIR}"
 
