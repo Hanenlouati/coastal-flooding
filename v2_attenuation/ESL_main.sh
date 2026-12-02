@@ -10,7 +10,7 @@ if [[ -z "${GISBASE:-}" ]]; then
 fi
 
 # --- v2 attenuation parameters ---
-K=0.01            # attenuation coefficient: water level drops K*n m per m (0.13 m/km urban, 0.3 fields, 1.0 forest)
+K=${K:-0.005}     # attenuation coefficient (chosen after the sensitivity test): water level drops K*n m per m (0.07 m/km urban, 0.15 fields, 0.5 forest)
 ALPHA=1.0         # slope weight in the cost n*(1+ALPHA*S); 0 = roughness only
 DEFAULT_N=0.05    # Manning's n where the land-cover map has no value
 DEPTH_CORR=1      # 1 = sub-datum terrain counted as 0 in the depth (lagoons); 0 = off
